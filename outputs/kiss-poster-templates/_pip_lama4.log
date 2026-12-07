@@ -23,3 +23,42 @@ Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
 Collecting MarkupSafe>=2.0 (from jinja2->torch)
   Downloading markupsafe-3.0.4-cp314-cp314-macosx_11_0_arm64.whl.metadata (2.7 kB)
 Downloading torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl (138.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 138.6/138.6 MB 865.4 kB/s  0:02:35
+
+Downloading torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 1.1 MB/s  0:00:01
+
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 887.4 kB/s  0:00:07
+
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.3 MB/s  0:00:00
+
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp314-cp314-macosx_11_0_arm64.whl (12 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+
+
+Successfully installed MarkupSafe-3.0.4 filelock-4.3.3 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-84.2.1 sympy-1.14.0 torch-2.15.0 torchvision-0.29.2 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: /Users/didid/ITEM_Didi/Didi_item_cursor/Didi_Researching/outputs/kiss-poster-templates/.venv/bin/python3.14 -m pip install --upgrade pip
+Collecting simple-lama-inpainting
+  Using cached simple_lama_inpainting-0.1.2-py3-none-any.whl.metadata (1.9 kB)
+Collecting fire
+  Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)
+Downloading simple_lama_inpainting-0.1.2-py3-none-any.whl (9.6 kB)
+Downloading fire-0.7.1-py3-none-any.whl (115 kB)
+Installing collected packages: simple-lama-inpainting, fire
+
+
+Successfully installed fire-0.7.1 simple-lama-inpainting-0.1.2
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: /Users/didid/ITEM_Didi/Didi_item_cursor/Didi_Researching/outputs/kiss-poster-templates/.venv/bin/python3.14 -m pip install --upgrade pip
+PIP_DONE
