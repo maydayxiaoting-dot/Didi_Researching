@@ -7,7 +7,7 @@ BASE = "/Users/didid/ITEM_Didi/Didi_item_cursor/Didi_Researching/outputs/kiss-po
 WK = f"{BASE}/_work"
 CW, CH = 1360, 2000
 FENCE_TOP = 1124          # 2x canvas
-OUT = f"{WK}/poster_v4.png"
+OUT = f"{WK}/poster_v5.png"
 
 
 def load_rgba(p, rgb_from=None):
@@ -149,9 +149,22 @@ def main():
     ys, xs = np.nonzero(p2[..., 3] > 0.05)
     p2 = p2[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     p2 = grade(decontaminate(p2), contrast=1.06, sat=1.08, bright=1.03)
+    # make the groom's curtain-cut left edge vertical so it can sit on the poster edge
+    a2 = p2[..., 3] > 0.5
+    rows = np.arange(int(a2.shape[0] * 0.25), int(a2.shape[0] * 0.97))
+    left = np.array([np.argmax(a2[r]) for r in rows], np.float32)
+    m = np.polyfit(rows, left, 1)[0]
+    im2 = Image.fromarray((p2 * 255).astype(np.uint8), "RGBA").rotate(-np.degrees(np.arctan(m)), expand=True, resample=Image.BICUBIC)
+    p2 = np.asarray(im2).astype(np.float32) / 255.0
+    ys, xs = np.nonzero(p2[..., 3] > 0.5)
+    p2 = p2[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    a2 = p2[..., 3] > 0.5
+    rows = np.arange(int(a2.shape[0] * 0.25), int(a2.shape[0] * 0.97))
+    edge_x = int(np.percentile([np.argmax(a2[r]) for r in rows], 95))
+    print("pair tilt fix", round(float(np.degrees(np.arctan(m))), 2), "deg, edge_x", edge_x)
     s2 = 560 / p2.shape[0]
     p2s = resize(p2, s2)
-    bx, by = 100, 1700 - p2s.shape[0]
+    bx, by = -int(edge_x * s2) - 3, 1700 - p2s.shape[0]
     for L, dx, dy in sticker(p2s):
         paste(canvas, L, bx + dx, by + dy)
 
