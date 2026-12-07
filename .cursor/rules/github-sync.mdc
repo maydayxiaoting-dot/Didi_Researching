@@ -1,0 +1,13 @@
+---
+description: Didi_Researching 同步到个人私有 GitHub：每日一次，大改动额外一次
+alwaysApply: true
+---
+
+# GitHub 同步
+
+- 仓库：`maydayxiaoting-dot/Didi_Researching`（私有，`main`）。用户已常驻授权，仅限本仓库。
+- 每日 22:00 由 launchd 任务 `com.didi.researching-sync` 自动上传，agent 不重复执行。
+- 大改动在任务完成后立即上传：变更或新增 10 个及以上文件；新增或重写完整交付物；调整目录、规则、脚本。
+- 命令：`scripts/sync-to-github.sh --reason "major: <一句话>"`。不要手写 `git push`。
+- 禁止 `--force`、改写历史。脚本中止（大文件、疑似密钥）时，向用户报告，不得绕过。
+- 细则见仓库根目录 `AGENTS.md`。
