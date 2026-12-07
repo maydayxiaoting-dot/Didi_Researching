@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Item WMS 2.0 Virtual Facility（虚拟仓）调研</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5b6777;
+      --line: #d7dde6;
+      --paper: #f7f8fa;
+      --card: #ffffff;
+      --accent: #0f6b6b;
+      --accent-soft: #e6f3f2;
+      --warn: #8a5a12;
+      --warn-soft: #f7f0e2;
+      --danger: #7f1d1d;
+      --danger-soft: #f3e4e1;
+      --info: #334155;
+      --info-soft: #eef1f5;
+      --ok: #1f6f43;
+      --ok-soft: #e2ede6;
+      --mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+      --sans: "IBM Plex Sans", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #dceceb 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #e8edf4 0%, transparent 50%),
+        var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+    a:hover { border-bottom-color: currentColor; }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+    }
+
+    header.doc-head {
+      padding: 28px 32px;
+      background: linear-gradient(135deg, #0d4f4f 0%, #174b6b 100%);
+      color: #f4f7f7;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 40, 55, 0.18);
+    }
+    header.doc-head .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 10px;
+    }
+    header.doc-head h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    header.doc-head .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    header.doc-head .meta span::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8fd4c8;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    nav.toc {
+      margin: 22px 0 8px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    nav.toc strong { display: block; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      gap: 24px;
+    }
+    nav.toc li { margin: 4px 0; break-inside: avoid; }
+    @media (max-width: 720px) {
+      nav.toc ol { columns: 1; }
+      header.doc-head h1 { font-size: 22px; }
+    }
+
+    section {
+      margin-top: 28px;
+      padding: 24px 26px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    section h2 .num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    section h3 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .verdict {
+      background: var(--accent-soft);
+      border: 1px solid #b9d9d6;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 15.5px;
+    }
+    .verdict strong { color: var(--accent); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0 4px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--info-soft);
+      color: var(--info);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: #eef2f6;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fbfcfd;
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card p { margin: 0; }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Flow — vertical spine, no crossing lines */
+    .flow {
+      margin-top: 8px;
+      padding: 22px 20px 26px;
+      border-radius: 12px;
+      background: #f3f6f8;
+      border: 1px solid #d0dae3;
+    }
+    .flow-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .flow-phase {
+      width: 100%;
+      margin-top: 6px;
+    }
+    .flow-phase-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6a7888;
+      margin: 0 0 8px 4px;
+    }
+    .fn {
+      background: #fff;
+      border: 2px solid #4a6275;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 1px 0 rgba(28, 36, 48, 0.06);
+    }
+    .fn strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .fn small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .fn.hub {
+      background: #fff8e8;
+      border-color: #a67c2a;
+    }
+    .fn.result {
+      background: #e6f3f2;
+      border-color: #0f6b6b;
+    }
+    .fn.out {
+      background: #eef1f5;
+      border-color: #5b6b7c;
+    }
+    .fn.ext {
+      background: #fafbfc;
+      border-style: dashed;
+    }
+    .fn.wide { width: 100%; max-width: 280px; margin: 0 auto; }
+
+    .flow-v {
+      width: 3px;
+      height: 22px;
+      background: #1c3d55;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .flow-v::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -1px;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #1c3d55;
+    }
+    .flow-v-label {
+      font-size: 11px;
+      color: #8a5a12;
+      font-family: var(--mono);
+      font-weight: 600;
+      margin: 2px 0 0;
+      text-align: center;
+    }
+
+    .flow-row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      position: relative;
+      padding-top: 18px;
+    }
+    .flow-row3::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16.66%;
+      right: 16.66%;
+      height: 3px;
+      background: #1c3d55;
+    }
+    .flow-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flow-branch .flow-v { height: 16px; }
+    .flow-branch .fn { width: 100%; min-height: 72px; display: flex; flex-direction: column; justify-content: center; }
+
+    .flow-side {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .flow-h {
+      height: 3px;
+      background: #1c3d55;
+      position: relative;
+      min-width: 28px;
+    }
+    .flow-h.to-right::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 8px solid #1c3d55;
+    }
+    .flow-h.to-left::after {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 8px solid #1c3d55;
+    }
+    .flow-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+    @media (max-width: 640px) {
+      .flow-row3 { grid-template-columns: 1fr; padding-top: 0; }
+      .flow-row3::before { display: none; }
+      .flow-side { grid-template-columns: 1fr; }
+      .flow-h { display: none; }
+    }
+
+    ol.steps, ul.clean {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    ol.steps li, ul.clean li { margin: 6px 0; }
+
+    .panel {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .panel-warn { background: var(--warn-soft); border: 1px solid #e2d2ad; color: #5c4312; }
+    .panel-danger { background: var(--danger-soft); border: 1px solid #d8b4ae; color: var(--danger); }
+    .panel-info { background: var(--info-soft); border: 1px solid #c7ced8; color: var(--info); }
+    .panel-ok { background: var(--ok-soft); border: 1px solid #bfd2c6; color: var(--ok); }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="doc-head">
+      <div class="eyebrow">Didi Research · Item WMS 2.0</div>
+      <h1>Virtual Facility（虚拟仓）调研</h1>
+      <div class="meta">
+        <span>日期 2026-11-25</span>
+        <span>范围 Item WMS 2.0 / Opera8（SaaS）</span>
+        <span>排除 OMS 4.0 位置类型 · 仓内 VLG</span>
+        <span>主证据 WISE2018-9598</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目录">
+      <strong>目录</strong>
+      <ol>
+        <li><a href="#s1">结论</a></li>
+        <li><a href="#s2">业务定位</a></li>
+        <li><a href="#s3">系统身份</a></li>
+        <li><a href="#s4">主流程</a></li>
+        <li><a href="#s5">关键系统逻辑</a></li>
+        <li><a href="#s6">代表证据</a></li>
+        <li><a href="#s7">待核实</a></li>
+        <li><a href="#s8">排查口诀</a></li>
+      </ol>
+    </nav>
+
+    <section id="s1">
+      <h2><span class="num">01</span>结论</h2>
+      <div class="verdict">
+        Item WMS 2.0 的 <strong>Virtual Facility</strong> 是给「客人自有仓 + 外部 3PL 仓」场景用的 <strong>逻辑仓</strong>：
+        在 Item/Opera8 里建仓、接单、记账、发 DC/ASN，<strong>不做拣货打包等仓内作业</strong>；
+        实物由 3PL WMS 执行，再通过 Public API 回传关单与改库存。
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2><span class="num">02</span>业务定位</h2>
+      <table>
+        <thead>
+          <tr><th>项</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>谁用</td><td>在 Item/Opera8 管订单与库存的货主；部分履约外包给 3PL</td></tr>
+          <tr><td>为什么建</td><td>要在同一套 WMS 里看到 3PL 侧库存与出入库结果，并继续走 EDI / Retailer DC</td></tr>
+          <tr><td>做什么</td><td>订单 / 收货单镜像、库存同步、关单、对外 DC/ASN</td></tr>
+          <tr><td>不做什么</td><td>拣货、打包、CLP、完整 Open→Picked→Packed→Shipped 作业链</td></tr>
+          <tr><td>计费语义</td><td>Account 有 Virtual Facility Limit；On Demand 项含 <em>One Additional Virtual facility (for 3PL data sync)</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>与实体仓对比</h3>
+      <table>
+        <thead>
+          <tr><th></th><th>Physical Facility</th><th>Virtual Facility</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>作业</td><td>仓内完整流程</td><td>基本无仓内任务</td></tr>
+          <tr><td>订单状态（实践）</td><td>完整状态机</td><td>以 Import / Shipped 为主（票述 Open 更易辨认，页面回滚能力长期缺失）</td></tr>
+          <tr><td>关单来源</td><td>仓内操作 / 内部确认</td><td>3PL <code>post-confirmation</code></td></tr>
+          <tr><td>库存模型假设</td><td>多库位、多 LP</td><td>假定 <strong>一个 location + 一个 pallet</strong>，货都落在其上</td></tr>
+          <tr><td>标签打印</td><td>可走拣货后 UCC / 托盘标</td><td>无 CLP、无 Picked，前置打标能力受限（LITE-6957 曾提需求后取消）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s3">
+      <h2><span class="num">03</span>系统身份</h2>
+      <ul class="clean">
+        <li>创建时 <code>type = "Virtual"</code>（Facility 创建请求体，见 LITE-3210）。</li>
+        <li>与 Physical 共用同一套 company / facility、DN / RN、EDI 框架；差异在 <strong>流程裁剪 + 3PL Public API</strong>。</li>
+        <li>典型客户仓：Vesync 的 ONUS COI / Chino / Ontario 等；Rii Express 等亦按虚拟仓路径走 DC。</li>
+      </ul>
+
+      <h3>易混概念（本调研明确排除）</h3>
+      <table>
+        <thead>
+          <tr><th>名词</th><th>系统</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-ok">本文对象</span> Virtual Facility</td>
+            <td>Item WMS 2.0 Facility</td>
+            <td>逻辑仓，对接 3PL 同步</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-info">排除</span> VLG</td>
+            <td>WMS 仓内主数据</td>
+            <td>实体库位逻辑分组，与 Facility 类型无关</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-info">排除</span> OMS「虚拟仓」</td>
+            <td>OMS 4.0 Location type</td>
+            <td>自建位置默认可收货开、可履约/可售关；另一产品线</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s4">
+      <h2><span class="num">04</span>主流程</h2>
+
+      <div class="flow" aria-label="Virtual Facility 主流程">
+        <div class="flow-spine">
+          <div class="flow-phase">
+            <div class="flow-phase-label">1 · Item 侧准备</div>
+            <div class="fn wide"><strong>建仓</strong><small>type = Virtual</small></div>
+            <div style="display:flex;justify-content:center"><div class="flow-v"></div></div>
+            <div class="fn wide"><strong>导入 / 同步 DN · RN</strong><small>单据进入 Item</small></div>
+            <div style="display:flex;justify-content:center"><div class="flow-v"></div></div>
+            <div class="fn wide"><strong>单据停留 Import 等轻量状态</strong><small>不做拣货打包</small></div>
+          </div>
+
+          <div style="display:flex;justify-content:center"><div class="flow-v"></div></div>
+          <div class="flow-v-label">等待 3PL 作业完成</div>
+
+          <div class="flow-phase">
+            <div class="flow-phase-label">2 · 3PL 回传</div>
+            <div class="flow-side">
+              <div class="fn ext"><strong>3PL WMS</strong><small>实物收货 / 发货</small></div>
+              <div>
+                <div class="flow-h to-right"></div>
+                <div class="flow-note">post-confirmation</div>
+              </div>
+              <div class="fn hub"><strong>3PL Public API</strong><small>关单 + 改库存入口</small></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:center"><div class="flow-v"></div></div>
+          <div class="flow-v-label">按接口类型分三路（互不交叉）</div>
+
+          <div class="flow-phase">
+            <div class="flow-phase-label">3 · Item 落账</div>
+            <div class="flow-row3">
+              <div class="flow-branch">
+                <div class="flow-v"></div>
+                <div class="flow-v-label">Receipt</div>
+                <div class="fn result"><strong>关 RN + 加库存</strong></div>
+                <div class="flow-note">入库结束</div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-v"></div>
+                <div class="flow-v-label">Order</div>
+                <div class="fn result"><strong>关 DN + 减库存</strong><small>写 Order Confirmation</small></div>
+                <div class="flow-v"></div>
+                <div class="flow-v-label">继续对外</div>
+                <div class="fn out"><strong>按渠道发</strong><small>DC / Retailer ASN</small></div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-v"></div>
+                <div class="flow-v-label">Inv Sync</div>
+                <div class="fn"><strong>库存对齐</strong></div>
+                <div class="flow-note">同步结束</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h4>4.1 入库</h4>
+          <ol class="steps">
+            <li>Item 侧有 RN（导入或同步）。</li>
+            <li>3PL 收货完成后调用<br/><code>PUT .../public/edi/3pl/inbound/receipt/post-confirmation</code></li>
+            <li>Item 关单并增加库存。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>4.2 出库</h4>
+          <ol class="steps">
+            <li>Item 侧有 DN（Import）。</li>
+            <li>3PL 发货完成后调用<br/><code>PUT .../public/edi/3pl/outbound/order/post-confirmation</code></li>
+            <li>关单、扣库存、落 Order Confirmation；再发 DC（含 Amazon 1PPO 等）。</li>
+            <li>DropShip：订单上可不落 tracking#（9598 验收说明）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel panel-info" style="margin-top:12px">
+        <strong>4.3 库存</strong> —
+        目标是在 Opera8/Item 中可查 3PL 库存。能力包含 Receipt / Order Confirmation、Inventory Adjustment、Inventory Sync、Auto Close Order。
+        模型简化为单 location + 单 pallet。
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2><span class="num">05</span>关键系统逻辑</h2>
+
+      <h3>5.1 关单与 DC</h3>
+      <ul class="clean">
+        <li>3PL 回传后产生 <code>status=true</code> 的 Order Confirmation；Retailer DC 组装会消费这些 confirmation。</li>
+        <li>Amazon 1PPO：理想路径为 <strong>单条</strong> confirmation 时可用 SSCC 重写 CartonNo；多条时曾被 <code>size &gt; 1</code> 短路，CartonNo 仍为数字序号 → Amazon ASN 报错（WISE2018-38799，Vesync DN-64673）。</li>
+        <li>重复 / 分批 post confirmation（先 partial 再 full）会触发多次 DC，是虚拟仓高频故障模式。</li>
+      </ul>
+
+      <h3>5.2 回滚</h3>
+      <div class="panel panel-warn">
+        3PL 数量有误需改 DN 时，历史做法多为开发手工 rollback。
+        产品诉求 <a href="https://jira.logisticsteam.com/browse/WISE2018-35291" target="_blank" rel="noopener">WISE2018-35291</a>（New）：允许用户取消 DN、去掉 DC、回滚到 Open。
+        运维样例：WISE2018-34788（Vesync COI/Chino）。
+      </div>
+
+      <h3>5.3 与 DF / tracking 的交叉</h3>
+      <ul class="clean">
+        <li>DF 订单若已提前写入 tracking Nos，3PL 再推 DC 可能报 <code>exceeds order required qty</code>（WISE2018-23714 等）。</li>
+        <li>虚拟仓依赖 3PL confirmation 关单；Order 上过早出现 shipment 信息会挡关单。</li>
+      </ul>
+
+      <h3>5.4 账号与配额</h3>
+      <ul class="clean">
+        <li>注册默认可带 1 个 Virtual Facility；再增受 Virtual Facility Limit / Subscription 约束。</li>
+        <li>计费文案明确用途：<strong>for 3PL data sync</strong>。</li>
+      </ul>
+    </section>
+
+    <section id="s6">
+      <h2><span class="num">06</span>代表证据</h2>
+      <table>
+        <thead>
+          <tr><th>Key</th><th>作用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/WISE2018-9598" target="_blank" rel="noopener">WISE2018-9598</a></td><td>产品定义 + 3PL Public API + 库存假设</td></tr>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/LITE-6957" target="_blank" rel="noopener">LITE-6957</a></td><td>状态仅 Import/Shipped；无 CLP / 无 Picked</td></tr>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/WISE2018-35291" target="_blank" rel="noopener">WISE2018-35291</a></td><td>虚拟仓 rollback 产品需求</td></tr>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/WISE2018-38799" target="_blank" rel="noopener">WISE2018-38799</a></td><td>3PL 重复 confirmation → Retailer DC CartonNo/SSCC</td></tr>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/WISE2018-20944" target="_blank" rel="noopener">WISE2018-20944</a> / LITE-1593</td><td>Account 层 Virtual Facility Limit</td></tr>
+          <tr><td><a href="https://jira.logisticsteam.com/browse/LITE-3210" target="_blank" rel="noopener">LITE-3210</a></td><td>创建 body <code>type: Virtual</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="panel panel-ok" style="margin-top:12px">
+        <strong>Public API</strong>（环境前缀随部署变化）
+        <ul class="clean">
+          <li><code>.../public/edi/3pl/inbound/receipt/post-confirmation</code></li>
+          <li><code>.../public/edi/3pl/outbound/order/post-confirmation</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2><span class="num">07</span>待核实</h2>
+      <div class="panel panel-danger">
+        本轮未用生产库钉死以下事项：
+        <ol class="steps">
+          <li>Facility <code>type=Virtual</code> 在 Mongo / 组织主数据上的精确字段落点。</li>
+          <li>Inventory Adjustment / Inventory Sync 的现行完整 API 契约与幂等规则。</li>
+          <li>Partial ship 官方支持口径（9598 曾问；Vesync 实际出现分两次 confirmation）。</li>
+          <li>Open 状态是否已对终端用户开放（35291 仍为 New）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2><span class="num">08</span>排查口诀</h2>
+      <ol class="steps">
+        <li>先确认 Facility 是否 Virtual / 3rd party，勿按实体仓拣货链路查。</li>
+        <li>关单看 3PL <code>post-confirmation</code> 与 <code>auto-close-record</code> / Order Confirmation 条数，不先查 pick task。</li>
+        <li>Retailer ASN / CartonNo 异常：查 confirmation 是否重复、是否走了 SSCC 重写分支。</li>
+        <li>要改已 shipped DN：默认无自助 rollback，需产品能力或开发回滚。</li>
+      </ol>
+    </section>
+
+    <footer>
+      同源 Markdown：
+      <span class="mono">outputs/item2-virtual-facility/00-调研-Item-WMS-2.0-Virtual-Facility.md</span>
+    </footer>
+  </div>
+</body>
+</html>

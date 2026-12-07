@@ -1,0 +1,77 @@
+{
+  "A": {
+    "scenario": "A_entire_item_unpicked",
+    "orderId": "DN-3685074",
+    "status": "PICKED",
+    "keepItemId": "ITEM-10232046",
+    "dropItemId": "ITEM-10232059",
+    "dropItemName": "AC064",
+    "pick": {
+      "taskId": "TASK-4746294",
+      "clpId": "CLP-1239206948",
+      "picked": 1,
+      "skippedSuggests": 1
+    },
+    "casePrint": {
+      "summary": {
+        "active": 4,
+        "by_type": {
+          "CARTON": 4
+        },
+        "by_item": {
+          "AC064": {
+            "CARTON": 2
+          },
+          "98667": {
+            "CARTON": 2
+          }
+        }
+      },
+      "printPath": "/wms/ucc/label/case-only/DN-3685074"
+    },
+    "palletBeforeVoid": {
+      "attempts": [
+        {
+          "path": "/wms/ucc/label/partial/DN-3685074/page?type=PALLET&offset=0&limit=200",
+          "http": 400,
+          "code": 40040,
+          "success": false,
+          "msg": "Invalid parameter: Whole Case UCC allocation failed: Case and Pallet item/title totals differ; check label history and picked inventory"
+        }
+      ],
+      "summary": {
+        "active": 4,
+        "by_type": {
+          "CARTON": 4
+        },
+        "by_item": {
+          "AC064": {
+            "CARTON": 2
+          },
+          "98667": {
+            "CARTON": 2
+          }
+        }
+      }
+    },
+    "toBatchVoid": {
+      "itemName": "AC064",
+      "itemId": "ITEM-10232059",
+      "caseCount": 2,
+      "ssccs": [
+        "00102314720000718408",
+        "00102314720000718415"
+      ]
+    },
+    "ui": {
+      "tenant": "LT",
+      "facility": "LT_F1",
+      "path": "Outbound Order → DN-3685074 → UCC Item Detail → Batch Void SSCC",
+      "steps": [
+        "Item Name = AC064",
+        "Type = Case → Select all / 表头全选 → Void Selected",
+        "再打 Pallet UCC（partial type=PALLET 或连打 Pallet）应成功"
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "scenario": "B_partial_short_pick_v2",
+  "orderId": "DN-3685076",
+  "status": "PICKED",
+  "pickedQtyByItem": {
+    "ITEM-10232046": 2.0,
+    "ITEM-10232059": 0.0
+  },
+  "palletBeforeVoid": {
+    "attempts": [
+      {
+        "path": "/wms/ucc/label/partial/DN-3685076/page?type=PALLET&offset=0&limit=200",
+        "http": 400,
+        "code": 40040,
+        "success": false,
+        "msg": "Invalid parameter: Whole Case UCC allocation failed: Case and Pallet item/title totals differ; check label history and picked inventory"
+      }
+    ],
+    "summary": {
+      "active": 8,
+      "by_type": {
+        "CARTON": 8
+      },
+      "by_item": {
+        "98667": {
+          "CARTON": 4
+        },
+        "AC064": {
+          "CARTON": 4
+        }
+      }
+    }
+  },
+  "toBatchVoid": {
+    "ITEM-10232046": {
+      "itemName": "98667",
+      "keepSsccs": [],
+      "voidSsccs": [
+        "00102314720000718545",
+        "00102314720000718552",
+        "00102314720000718569",
+        "00102314720000718576"
+      ]
+    },
+    "ITEM-10232059": {
+      "itemName": "AC064",
+      "keepSsccs": [],
+      "voidSsccs": [
+        "00102314720000718583",
+        "00102314720000718590",
+        "00102314720000718606",
+        "00102314720000718613"
+      ]
+    }
+  },
+  "ui": {
+    "tenant": "LT",
+    "facility": "LT_F1",
+    "path": "Outbound Order → DN-3685076 → UCC Item Detail → Batch Void SSCC",
+    "note": "Pallet currently rejected (or check attempts). Void listed SSCCs by Item Name + Enter SSCC, then reprint Pallet, Load/Ship, short-close, DC."
+  },
+  "referenceNo": "REF-39756-B21123172934",
+  "poNo": "PO-39756-B21123172934"
+}

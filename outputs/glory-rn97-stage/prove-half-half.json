@@ -1,0 +1,49 @@
+{
+  "PASS": true,
+  "returnHalf": {
+    "rn": "RN-661",
+    "task": "TASK-1288",
+    "item": "ITEM-2055 / CSC021",
+    "note": "Force Close 后退货已收一半库存"
+  },
+  "newHalf": {
+    "rn": "RN-662",
+    "task": "TASK-1289",
+    "lp": "ILP-08327",
+    "item": "ITEM-2057 / CSC023"
+  },
+  "returnInvCount": 15,
+  "newInvCount": 17,
+  "returnSample": [
+    {
+      "sn": "H211119030013-1",
+      "qty": 1.0,
+      "qty2": 7.75,
+      "status": "RESTOCKED",
+      "lpId": "RLP-08324"
+    },
+    {
+      "sn": "H211119030013-2",
+      "qty": 1.0,
+      "qty2": 8.0,
+      "status": "RESTOCKED",
+      "lpId": "RLP-08324"
+    }
+  ],
+  "newSample": [
+    {
+      "sn": "H231119030013-1",
+      "qty": 1.0,
+      "qty2": 8.5,
+      "status": "OPEN",
+      "lpId": "ILP-08327"
+    },
+    {
+      "sn": "H231119030013-2",
+      "qty": 1.0,
+      "qty2": 8.75,
+      "status": "OPEN",
+      "lpId": "ILP-08327"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>恶作剧之吻 · 海报模版三方向</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #1a1216;
+    --panel: #24181e;
+    --ink: #f7eef2;
+    --muted: #c9b0ba;
+    --line: rgba(255, 220, 230, 0.16);
+    --pink: #f4a4b8;
+    --rose: #e87896;
+    --cream: #fff3f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 120, 150, 0.22), transparent 55%),
+      linear-gradient(165deg, #1a1216 0%, #120e12 100%);
+    color: var(--ink);
+    font-family: "Outfit", system-ui, sans-serif;
+    padding: 40px 28px 64px;
+  }
+
+  .page-head {
+    max-width: 1180px;
+    margin: 0 auto 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+  .page-head h1 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .page-head p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+  .tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .card-meta h2 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .card-meta span {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+    text-transform: uppercase;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    min-height: 62px;
+  }
+
+  /* Poster frames — no real copy, only structure */
+  .poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .zone {
+    position: absolute;
+    border: 1.5px dashed rgba(255, 255, 255, 0.45);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.78);
+    text-align: center;
+    padding: 8px;
+    backdrop-filter: blur(0px);
+  }
+  .zone strong {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .zone small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.75;
+    letter-spacing: 0.04em;
+  }
+
+  /* ========== A: Classic Dual Portrait ========== */
+  .a {
+    background:
+      radial-gradient(circle at 50% 28%, #ffe0e8 0%, transparent 42%),
+      linear-gradient(180deg, #ffd0dc 0%, #f7a8ba 42%, #e87896 100%);
+  }
+  .a .photo-l {
+    left: 7%; top: 14%; width: 42%; height: 52%;
+    background: rgba(120, 70, 90, 0.28);
+  }
+  .a .photo-r {
+    right: 7%; top: 14%; width: 42%; height: 52%;
+    background: rgba(120, 70, 90, 0.28);
+  }
+  .a .heart {
+    left: 42%; top: 32%; width: 16%; height: 12%;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    font-size: 10px;
+  }
+  .a .title-block {
+    left: 10%; right: 10%; bottom: 18%; height: 16%;
+    background: rgba(255, 255, 255, 0.22);
+    border-style: solid;
+  }
+  .a .sub-block {
+    left: 22%; right: 22%; bottom: 8%; height: 7%;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* ========== B: Embrace Cover ========== */
+  .b {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 40%, #fff6f8 0%, transparent 55%),
+      linear-gradient(160deg, #fde7ee 0%, #f2b3c4 55%, #d96b88 100%);
+  }
+  .b .hero {
+    left: 8%; right: 8%; top: 10%; height: 58%;
+    background: rgba(110, 60, 80, 0.26);
+  }
+  .b .title-block {
+    left: 8%; right: 8%; top: 72%; height: 12%;
+    background: rgba(255, 255, 255, 0.24);
+    border-style: solid;
+  }
+  .b .credit {
+    left: 18%; right: 18%; bottom: 7%; height: 6%;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .b .soft-bloom {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 38%;
+    background: linear-gradient(to top, rgba(232, 120, 150, 0.55), transparent);
+    pointer-events: none;
+  }
+
+  /* ========== C: Magazine Stack ========== */
+  .c {
+    background:
+      linear-gradient(145deg, #fff8f6 0%, #f8d5df 48%, #e9a0b4 100%);
+  }
+  .c .main {
+    left: 10%; top: 12%; width: 58%; height: 48%;
+    background: rgba(100, 55, 75, 0.26);
+    z-index: 2;
+  }
+  .c .side {
+    right: 8%; top: 22%; width: 38%; height: 36%;
+    background: rgba(100, 55, 75, 0.2);
+    transform: rotate(4deg);
+    z-index: 1;
+  }
+  .c .strip {
+    left: 10%; right: 10%; top: 66%; height: 8%;
+    background: rgba(255, 255, 255, 0.28);
+    border-style: solid;
+  }
+  .c .bottom-pair {
+    left: 10%; bottom: 8%; width: 38%; height: 16%;
+    background: rgba(100, 55, 75, 0.18);
+  }
+  .c .badge {
+    right: 10%; bottom: 10%; width: 28%; height: 12%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    border-style: solid;
+  }
+
+  .legend {
+    max-width: 1180px;
+    margin: 28px auto 0;
+    padding: 16px 18px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .legend b { color: var(--cream); font-weight: 600; }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: 1fr; max-width: 420px; }
+    .card-desc { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="page-head">
+    <div>
+      <div class="tag">Template board · no copy</div>
+      <h1>三套海报模版骨架</h1>
+    </div>
+    <p>先只看构图与分区，不放任何剧名/人名文案。虚线框 = 婚纱照与标题将来会落的位置。选一版后我再往里塞你的照片。</p>
+  </header>
+
+  <section class="grid">
+    <!-- A -->
+    <article class="card">
+      <div class="card-meta">
+        <h2>A · 经典双人立绘</h2>
+        <span>Closest to TV poster</span>
+      </div>
+      <p class="card-desc">最接近台版宣传海感：左右各半身、中间留呼吸、下方大标题带。适合两张清晰半身/证件感婚纱照。</p>
+      <div class="poster a" aria-label="模版 A">
+        <div class="zone photo-l"><strong>男主区</strong><small>半身 / 略侧身</small></div>
+        <div class="zone photo-r"><strong>女主区</strong><small>半身 / 对望或正视</small></div>
+        <div class="zone heart">心形点缀</div>
+        <div class="zone title-block"><strong>主标题区</strong><small>（暂空，后加）</small></div>
+        <div class="zone sub-block"><strong>副标区</strong></div>
+      </div>
+    </article>
+
+    <!-- B -->
+    <article class="card">
+      <div class="card-meta">
+        <h2>B · 拥抱封面</h2>
+        <span>One hero photo</span>
+      </div>
+      <p class="card-desc">一张亲密主图吃满上半屏，底部柔光托标题。最适合「额头贴 / 拥抱 / 轻吻」那类婚纱照，最自然。</p>
+      <div class="poster b" aria-label="模版 B">
+        <div class="soft-bloom"></div>
+        <div class="zone hero"><strong>主视觉婚纱照</strong><small>双人亲密构图 · 竖裁</small></div>
+        <div class="zone title-block"><strong>主标题区</strong><small>（暂空）</small></div>
+        <div class="zone credit"><strong>人名 / 日期带</strong></div>
+      </div>
+    </article>
+
+    <!-- C -->
+    <article class="card">
+      <div class="card-meta">
+        <h2>C · 杂志叠图</h2>
+        <span>Modern remix</span>
+      </div>
+      <p class="card-desc">主图 + 斜叠副图 + 底部小图，像偶像杂志内页。照片多、想玩拼贴时用；辨识度偏「同款粉红」而非官方复刻。</p>
+      <div class="poster c" aria-label="模版 C">
+        <div class="zone main"><strong>主图</strong><small>最大一张</small></div>
+        <div class="zone side"><strong>叠图</strong><small>微旋转</small></div>
+        <div class="zone strip"><strong>标题条</strong></div>
+        <div class="zone bottom-pair"><strong>小图</strong></div>
+        <div class="zone badge"><strong>角标</strong></div>
+      </div>
+    </article>
+  </section>
+
+  <p class="legend">
+    <b>色板共通：</b>粉红渐变底（#FFD0DC → #E87896）+ 奶油高光。A 最「剧宣」、B 最「像你们」、C 最「玩梗杂志」。你回我 A / B / C，我就按该骨架开做；仍不加文案，先把照片位填上。
+  </p>
+</body>
+</html>

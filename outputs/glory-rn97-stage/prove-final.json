@@ -1,0 +1,32 @@
+{
+  "PASS": true,
+  "environment": "Stage GloryWisdom / GloryWisdom_F5",
+  "returnForceClose": {
+    "taskId": "TASK-1279",
+    "receiptId": "RN-658",
+    "status": "FORCE_CLOSED"
+  },
+  "newReceive": {
+    "receiptId": "RN-660",
+    "receiptStatus": "CLOSED",
+    "receiveTaskId": "TASK-1284",
+    "receiveTaskStatus": "CLOSED",
+    "lpId": "ILP-08308",
+    "locationId": "2307",
+    "dockId": "2105"
+  },
+  "inventory": {
+    "count": 17,
+    "totalQty": 17.0,
+    "totalQty2": 156.75,
+    "uomId": "EA1.0",
+    "uomId2": "SQFT1.0",
+    "status": "OPEN",
+    "sampleSn": [
+      "PROVE023-1",
+      "PROVE023-10",
+      "PROVE023-11"
+    ]
+  },
+  "conclusion": "可行：Force Close 退货任务后，新建 REGULAR_RECEIPT，按 carton 收 17 个 SN（qty=1 + qty2=9.25），Close 收货任务后库存已推入。"
+}

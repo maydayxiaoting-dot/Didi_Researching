@@ -1,0 +1,27 @@
+{
+  "base_url": "https://wms-staging.item.com/api",
+  "tenant": "Starmerx",
+  "facility": "Starmerx_F4",
+  "customer": "ORG-47",
+  "steps": [
+    "customer-setting-aligned",
+    "dock-check-in-closed:400962",
+    "offload-closed:400963",
+    "lp-setup-force-closed-match:400964",
+    "receive-task-force-closed"
+  ],
+  "item_id": "ITEM-32558",
+  "rn_id": "RN-1",
+  "task_id": "TASK-11",
+  "step_types": [
+    "DOCK_CHECK_IN",
+    "OFFLOAD",
+    "LP_SETUP"
+  ],
+  "lp_step_id": 400964,
+  "receipt_status": "FORCE_CLOSED",
+  "receipt_exception_reason": "si",
+  "task_status": "FORCE_CLOSED",
+  "received_qty": 3,
+  "ordered_qty": 2
+}

@@ -1,0 +1,79 @@
+{
+  "B": {
+    "scenario": "B_partial_short_pick",
+    "orderId": "DN-3685075",
+    "status": "PICKED",
+    "pickCounts": {
+      "ITEM-10232059": 1,
+      "ITEM-10232046": 1
+    },
+    "casePrint": {
+      "summary": {
+        "active": 8,
+        "by_type": {
+          "CARTON": 8
+        },
+        "by_item": {
+          "98667": {
+            "CARTON": 4
+          },
+          "AC064": {
+            "CARTON": 4
+          }
+        }
+      },
+      "printPath": "/wms/ucc/label/case-only/DN-3685075"
+    },
+    "palletBeforeVoid": {
+      "attempts": [
+        {
+          "path": "/wms/ucc/label/partial/DN-3685075/page?type=PALLET&offset=0&limit=200",
+          "http": 200,
+          "code": 0,
+          "success": true,
+          "msg": "OK"
+        }
+      ],
+      "summary": {
+        "active": 9,
+        "by_type": {
+          "CARTON": 8,
+          "PALLET": 1
+        },
+        "by_item": {
+          "98667": {
+            "CARTON": 4,
+            "PALLET": 1
+          },
+          "AC064": {
+            "CARTON": 4
+          }
+        }
+      }
+    },
+    "toBatchVoid": {
+      "item1Name": "AC064",
+      "item1KeepSsccs": [
+        "00102314720000718491",
+        "00102314720000718507"
+      ],
+      "item1VoidSsccs": [
+        "00102314720000718514",
+        "00102314720000718521"
+      ],
+      "item2VoidSsccs": []
+    },
+    "referenceNo": "REF-39756-B1123172748",
+    "poNo": "PO-39756-B1123172748",
+    "ui": {
+      "tenant": "LT",
+      "facility": "LT_F1",
+      "path": "Outbound Order → DN-3685075 → UCC Item Detail → Batch Void SSCC",
+      "steps": [
+        "Item Name = AC064，用 Enter SSCC 精滤，只 Void 多余 Case：['00102314720000718514', '00102314720000718521']",
+        "第二 Item 已拣满则不动其 Case",
+        "再打 Pallet UCC → Load/Ship → 关短发 → 查 DC carton/pallet SSCC 与未作废 UCC 一致"
+      ]
+    }
+  }
+}

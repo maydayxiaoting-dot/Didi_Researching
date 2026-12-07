@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "run_id": "stage-overreceive-fc-20261201",
+  "ticket": "RN-1026",
+  "scenario": "Starmerx NJ over-receive then LP step force-close isMatch=true then receive-task force-close",
+  "created_at": "2026-12-01T08:42:06.561133+00:00",
+  "updated_at": "2026-12-01T08:46:01.441227+00:00",
+  "environment": {
+    "generation": "3.0",
+    "base_url": "https://wms-staging.item.com",
+    "profile": "stage-wms3-mysql",
+    "tenant": "Starmerx",
+    "facility": "Starmerx_F4",
+    "customer": "ORG-47",
+    "isolation_id": "STARMERX"
+  },
+  "runner": {
+    "path": "wms-automation/reproduce_overreceive_force_close.py",
+    "arguments": "facility=Starmerx_F4 customer=ORG-47"
+  },
+  "phases": {
+    "preflight": {
+      "state": "COMPLETED",
+      "note": "Stage identity wms-staging.item.com tenant Starmerx facility Starmerx_F4 customer ORG-47 QA3STA0001. STAUS00001 does not exist on Stage.",
+      "updated_at": "2026-12-01T08:46:00.891704+00:00"
+    },
+    "setup": {
+      "state": "COMPLETED",
+      "note": "ORG-47 inboundSetting set to AFTER_PUT_AWAY, allowAutoCloseReceipt true, AVAILABLE_AFTER_PUT_AWAY, DURING_RECEIVING, REGULAR_RECEIPT notAllowOverReceive false. Prior value saved.",
+      "updated_at": "2026-12-01T08:46:00.920749+00:00"
+    },
+    "execute": {
+      "state": "COMPLETED",
+      "note": "RN-1 ordered 2 received 3. LP step 400964 force-close isMatch true reason si. Then POST receive-task TASK-11 force-close. No putaway.",
+      "updated_at": "2026-12-01T08:46:00.949254+00:00"
+    },
+    "verify": {
+      "state": "COMPLETED",
+      "note": "API RN FORCE_CLOSED. DB status diff inside task force-close. Inventory RECEIVING qty 3 no putAwayTaskId. No putaway task.",
+      "updated_at": "2026-12-01T08:46:00.979316+00:00"
+    },
+    "report": {
+      "state": "COMPLETED",
+      "note": "Defect reproduced",
+      "updated_at": "2026-12-01T08:46:01.383103+00:00"
+    },
+    "cleanup": {
+      "state": "SKIPPED",
+      "note": "Preserve Stage data and the aligned customer setting",
+      "updated_at": "2026-12-01T08:46:01.411941+00:00"
+    }
+  },
+  "entities": [
+    {
+      "type": "customer",
+      "id": "ORG-47",
+      "case": "overreceive",
+      "preserve": true,
+      "note": "QA3STA0001 inbound setting changed from empty to prod-matching keys"
+    },
+    {
+      "type": "item",
+      "id": "ITEM-32558",
+      "case": "overreceive",
+      "preserve": true,
+      "note": "stage item"
+    },
+    {
+      "type": "receipt",
+      "id": "RN-1",
+      "case": "overreceive",
+      "preserve": true,
+      "note": "reference ovrfc_1201004341 isolation STARMERX_F4"
+    },
+    {
+      "type": "receive-task",
+      "id": "TASK-11",
+      "case": "overreceive",
+      "preserve": true,
+      "note": "FORCE_CLOSED"
+    },
+    {
+      "type": "lp",
+      "id": "ILP-00013",
+      "case": "overreceive",
+      "preserve": true,
+      "note": "RECEIVING qty 3"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "setting-matches-prod",
+      "status": "PASS",
+      "expected": "AFTER_PUT_AWAY and over-receive allowed",
+      "actual": "DB confirmed those keys on ORG-47"
+    },
+    {
+      "name": "over-received-and-matched",
+      "status": "PASS",
+      "expected": "ordered 2 received 3 isMatch 1",
+      "actual": "item line 2/3 and history_lp_setup_detail 385173 isMatch 1"
+    },
+    {
+      "name": "no-putaway",
+      "status": "PASS",
+      "expected": "no putaway task and inventory without putAwayTaskId",
+      "actual": "event_putaway_task empty for TASK-11; inventory 3 RECEIVING putAwayTaskId null"
+    },
+    {
+      "name": "after-putaway-blocks-close",
+      "status": "FAIL",
+      "expected": "RN stays open because nothing is put away",
+      "actual": "RN-1 IN_PROGRESS to FORCE_CLOSED inside POST /inbound/receive-task/TASK-11/force-close"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "api",
+      "status": "verified",
+      "summary": "POST lp-setup step 400964 force-close isMatch true, then POST receive-task TASK-11 force-close. GET receipt status FORCE_CLOSED exceptionReason si.",
+      "path": "/Users/didid/ITEM_Didi/Didi_item_cursor/Didi_Researching/outputs/stage-qa/2026-12-01-overreceive-force-close/api-result.json",
+      "rationale": "",
+      "recorded_at": "2026-12-01T08:46:01.297945+00:00"
+    },
+    {
+      "kind": "db",
+      "status": "verified",
+      "summary": "doc_receipt RN-1 FORCE_CLOSED. db_change_log 770126 status diff in the task force-close request. inventory RECEIVING qty 3 no putaway task. customer setting matches.",
+      "path": "",
+      "rationale": "",
+      "recorded_at": "2026-12-01T08:46:01.326732+00:00"
+    },
+    {
+      "kind": "log",
+      "status": "not_applicable",
+      "summary": "staging-wms-app had no hit for TASK-11 in the execution window",
+      "path": "",
+      "rationale": "Request path is already recorded on wms.db_change_log 770122 and 770126, which is the same audit used for the production case.",
+      "recorded_at": "2026-12-01T08:46:01.355098+00:00"
+    }
+  ],
+  "result": "PRODUCT_FAILURE",
+  "result_note": "AFTER_PUT_AWAY customer still force-closes an over-received unmatched-putaway RN when the receive task is force-closed after a matched LP force close.",
+  "preserve_failure_data": true,
+  "cleanup_decision": "PRESERVE",
+  "resume_from": "cleanup"
+}

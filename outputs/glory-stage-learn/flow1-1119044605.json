@@ -1,0 +1,28 @@
+{
+  "run": "LEARN1119044605",
+  "flow": "1-regular-receive",
+  "PASS": true,
+  "rn": "RN-663",
+  "task": "TASK-1291",
+  "lp": "ILP-08328",
+  "closeOk": true,
+  "invCount": 2,
+  "inv": [
+    {
+      "sn": "L231119044605-1",
+      "qty": 1.0,
+      "qty2": 9.25,
+      "status": "OPEN",
+      "lpId": "ILP-08328",
+      "uomId2": "SQFT1.0"
+    },
+    {
+      "sn": "L231119044605-2",
+      "qty": 1.0,
+      "qty2": 8.75,
+      "status": "OPEN",
+      "lpId": "ILP-08328",
+      "uomId2": "SQFT1.0"
+    }
+  ]
+}
