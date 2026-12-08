@@ -1,0 +1,1668 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "browser_click",
+        "browser_snapshot",
+        "browser_navigate",
+        "browser_take_screenshot",
+        "browser_type",
+        "browser_press_key",
+        "browser_run_code",
+        "browser_console_messages",
+        "browser_evaluate",
+        "browser_wait_for",
+        "browser_run_code_unsafe",
+        "browser_fill_form",
+        "browser_tabs"
+      ]
+    },
+    "fetch": {
+      "command": "/Users/didid/.local/bin/uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "fetch"
+      ]
+    },
+    "prod-proxy-wms3": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "6306",
+        "MYSQL_USER": "prod-wms3",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "prod-wms3-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "6306",
+        "MYSQL_USER": "prod-wms3",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "prod-item3-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "6306",
+        "MYSQL_USER": "prod-item3",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "stage-wms3-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "ec2-54-189-142-24.us-west-2.compute.amazonaws.com",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "itemwms",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "preview-wms3-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "34.210.157.161",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "manager",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "prod-item2-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "6306",
+        "MYSQL_USER": "prod-item2",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wise_system"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "py-mcp-atlassian": {
+      "command": "/Users/didid/.local/bin/uvx",
+      "args": [
+        "mcp-atlassian"
+      ],
+      "env": {
+        "CONFLUENCE_URL": "https://wiki.logisticsteam.com",
+        "CONFLUENCE_USERNAME": "didid",
+        "CONFLUENCE_API_TOKEN": "<REDACTED>",
+        "CONFLUENCE_SSL_VERIFY": "false",
+        "JIRA_URL": "https://jira.logisticsteam.com",
+        "JIRA_USERNAME": "didid",
+        "JIRA_API_TOKEN": "<REDACTED>",
+        "JIRA_SSL_VERIFY": "false"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "jira_get_issue",
+        "jira_get_issue_images",
+        "confluence_search",
+        "confluence_create_page",
+        "confluence_delete_page",
+        "confluence_update_page",
+        "confluence_get_page",
+        "jira_create_issue",
+        "jira_search_fields",
+        "jira_update_issue",
+        "jira_create_issue_link",
+        "jira_transition_issue",
+        "jira_search",
+        "jira_get_transitions",
+        "jira_download_attachments"
+      ]
+    },
+    "lark-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@larksuiteoapi/lark-mcp",
+        "mcp",
+        "-a",
+        "cli_aa76a92726bb5c0e",
+        "-s",
+        "M7riko0aPeaWQ5qMO1ztEglQD6PFinYs"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "bitable_v1_app_create",
+        "bitable_v1_appTable_create",
+        "bitable_v1_appTable_list",
+        "bitable_v1_appTableField_list",
+        "bitable_v1_appTableRecord_create",
+        "bitable_v1_appTableRecord_search",
+        "bitable_v1_appTableRecord_update",
+        "im_v1_chat_list",
+        "im_v1_chatMembers_get",
+        "im_v1_message_list",
+        "im_v1_message_create",
+        "docx_v1_document_rawContent",
+        "wiki_v1_node_search",
+        "wiki_v2_space_getNode",
+        "docx_builtin_search",
+        "contact_v3_user_batchGetId"
+      ]
+    },
+    "ocr-server": {
+      "command": "python3",
+      "args": [
+        "/Users/didid/mcp-servers/ocr-server/server.py"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "ocr_image",
+        "ocr_base64",
+        "ocr_directory"
+      ]
+    },
+    "openclaw-official": {
+      "command": "npx",
+      "args": [
+        "@timobechtel/openclaw-mcp"
+      ],
+      "env": {
+        "OPENCLAW_URL": "http://47.90.224.67:10518/<REDACTED>",
+        "OPENCLAW_TOKEN": "<REDACTED>"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "openclaw_chat",
+        "openclaw_status",
+        "openclaw_chat_async",
+        "openclaw_task_status",
+        "openclaw_task_list"
+      ]
+    },
+    "_comment_elasticsearch-logcenter": "DISABLED 2026-09-10: logcenter.item.com 不是 Elasticsearch 端点，而是 gunicorn 门户 + Kibana，所有请求在拿到 POST /login 的会话 cookie 前都 302 到 /login。elasticsearch-mcp-server 只带 HTTP Basic Auth 并直连原生 ES 路径（/_cat/indices、/{index}/_search），结构性不可用，重启/reload 无法修复。改用 logcenter server。",
+    "elasticsearch-logcenter": {
+      "command": "Users/didid/.local/bin/uvx",
+      "args": [
+        "elasticsearch-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/yongfangrao/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "ELASTICSEARCH_USERNAME": "logs",
+        "ELASTICSEARCH_PASSWORD": "<REDACTED>",
+        "ELASTICSEARCH_HOSTS": "https://logcenter.item.com",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "search_documents",
+        "list_indices",
+        "get_index_mapping"
+      ]
+    },
+    "logcenter": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/ITEM_Didi/Didi_item_cursor/workspace-tools/logcenter-mcp/server.mjs"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
+        "LOGCENTER_MCP_REV": "2026-10-10-session-per-env"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "health_check",
+        "list_data_views",
+        "search_logs",
+        "read_log_entry"
+      ]
+    },
+    "kibana-logcenter": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@tocharianou/mcp-server-kibana"
+      ],
+      "env": {
+        "PATH": "/Users/yongfangrao/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "KIBANA_USERNAME": "logs",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0",
+        "KIBANA_PASSWORD": "<REDACTED>",
+        "KIBANA_URL": "https://logcenter.item.com"
+      },
+      "disabled": true,
+      "autoApprove": []
+    },
+    "prod-wms2-mysql-Roanoke": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "PATH": "/Users/yongfangrao/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MYSQL_HOST": "44.229.218.250",
+        "MYSQL_PORT": "13306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "fontana_wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "prod-wms2-mongodb-shared": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=shared_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-cesanek": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=cesanek_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-seabrook": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=seabrook_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-roanoke": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=roanoke_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-valleyview": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=valleyview_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-alessandro": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=alessandro_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "stage-wms2-mongodb-shared": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@54.191.168.247:17017/shared_wms?authSource=shared_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "stage-wms2-mongodb-alessandro": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@54.191.168.247:17017/alessanro_wms?authSource=alessanro_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "preview-wms2-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MYSQL_HOST": "35.167.177.124",
+        "MYSQL_PORT": "13306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "list_databases",
+        "execute_query"
+      ]
+    },
+    "kibana-logcenter-staging": {
+      "command": "/Users/didid/.local/bin/npx",
+      "args": [
+        "-y",
+        "@tocharianou/mcp-server-kibana"
+      ],
+      "env": {
+        "PATH": "/Users/yongfangrao/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "KIBANA_URL": "https://logcenter-nonprod.item.com:8443",
+        "KIBANA_USERNAME": "logs",
+        "KIBANA_PASSWORD": "<REDACTED>",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      },
+      "disabled": true,
+      "autoApprove": []
+    },
+    "multiple-mongodb": {
+      "command": "npx",
+      "args": [
+        "multiple-mongodb-mcp"
+      ],
+      "env": {
+        "MONGODB_CONFIG_FILE": "/Users/didid/mcp-servers/multiple-mongodb-mcp/mongodb-instances.json",
+        "MONGODB_WRITABLE": "true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_instances",
+        "list_databases",
+        "list_collections",
+        "find",
+        "aggregate",
+        "count",
+        "collection_schema",
+        "collection_indexes",
+        "db_stats",
+        "aggregate_db",
+        "mongodb_logs",
+        "explain"
+      ]
+    },
+    "multiple-mysql": {
+      "command": "npx",
+      "args": [
+        "multiple-mysql-mcp"
+      ],
+      "env": {
+        "MYSQL_CONFIG_FILE": "/Users/didid/mcp-servers/multiple-mysql-mcp/mysql-instances.json"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "list_instances",
+        "execute_query"
+      ]
+    },
+    "prod-item2-mysql-direct": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "18.236.224.110",
+        "MYSQL_PORT": "13306",
+        "MYSQL_USER": "itemdb_readonly",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wise_system"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "prod-lenovo-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "13.58.44.53",
+        "MYSQL_PORT": "13306",
+        "MYSQL_USER": "db_readonly",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "shared_wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "stage-lenovo-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "54.191.168.247",
+        "MYSQL_PORT": "13306",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "lenovo_lenovombg_wms",
+        "MYSQL_SSL": "false"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "obsidian": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "obsidian-mcp",
+        "/Users/didid/Knowledge"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "read-note",
+        "search-vault",
+        "list-available-vaults",
+        "create-note",
+        "edit-note",
+        "move-note",
+        "delete-note",
+        "create-directory",
+        "add-tags",
+        "remove-tags",
+        "rename-tag",
+        "manage-tags"
+      ]
+    },
+    "prod-wms2-mongodb-cyprus": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=cyprus_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-morganlakes": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=morganlakes_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-spring": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=spring_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-transcon": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=transcon_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-delp": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=delp_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-sacramento": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=sacramento_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-charleston": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=charleston_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-gardena": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=gardena_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-gougar": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=gougar_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-hazelton": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=hazelton_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-tacoma": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=tacoma_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-greenwood": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=greenwood_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-bolingbrook": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=bolingbrook_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-coppell": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=coppell_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-tucker": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=tucker_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-lincoln": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=lincoln_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-kent": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=kent_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-tolleson": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=tolleson_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-goodyear": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=goodyear_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-prosperity": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=prosperity_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-navigation": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=navigation_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-douglasville": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=douglasville_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-cotton": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=cotton_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-stjohn": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=stjohn_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-ignition": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=ignition_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-cassens": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=cassens_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-wiegman": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=wiegman_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-vista": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=vista_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-gifford": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=gifford_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-airport": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=airport_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-portsmouth": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=portsmouth_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-suffolk": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=suffolk_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-mirada": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=mirada_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-elp": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=elp_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-151vgt": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=151vgt_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-152somerset": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=152somerset_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-158suffolk": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=158suffolk_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-citypark": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=citypark_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-newjersey": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=newjersey_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-houston": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=houston_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-savannah": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=savannah_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-redbluff": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=redbluff_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-murphy": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=murphy_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-joliet": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=joliet_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-innovation": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=innovation_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-fontana": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=fontana_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-jetcove": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=jetcove_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-willow": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=willow_wms&directConnection=true"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-marlay": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=marlay_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-hayward": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=hayward_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-texas": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=texas_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "prod-wms2-mongodb-indiana": {
+      "command": "npx",
+      "args": [
+        "mongodb3-mcp-server"
+      ],
+      "env": {
+        "PATH": "/Users/didid/.local/bin:/usr/local/bin:/usr/bin:/bin",
+        "MDB_MCP_READ_ONLY": "true",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://<USER_AND_PASSWORD>@35.82.9.23:17017/?authSource=indiana_wms&directConnection=true"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "find",
+        "list-databases",
+        "list-collections",
+        "collection-schema",
+        "connect"
+      ]
+    },
+    "light-wms-mysql": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/didid/.cursor/mcp-servers/mysql-mcp-server/node_modules/mysql-mcp-server/build/index.js"
+      ],
+      "env": {
+        "MYSQL_HOST": "44.250.29.179",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "wms_user",
+        "MYSQL_PASSWORD": "<REDACTED>",
+        "MYSQL_DATABASE": "wms"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "execute_query",
+        "describe_table"
+      ]
+    },
+    "item-oms-help-center": {
+      "url": "https://oms-v4.item.com/help-center/mcp",
+      "disabled": false,
+      "autoApprove": []
+    },
+    "bnp-preview-mssql": {
+      "command": "python3",
+      "args": [
+        "/Users/didid/ITEM_Didi/Didi_item_cursor/mcp-servers/bnp-preview-mssql/server.py"
+      ],
+      "env": {
+        "MSSQL_HOST": "mssql-bnp-preview.itemonline.co",
+        "MSSQL_PORT": "1435",
+        "MSSQL_USER": "xiamen_operation",
+        "MSSQL_PASSWORD": "<REDACTED>"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_databases",
+        "list_tables",
+        "describe_table",
+        "execute_query"
+      ]
+    }
+  }
+}
